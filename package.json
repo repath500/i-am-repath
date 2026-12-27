@@ -11,12 +11,16 @@
     "generate:voices": "npx tsx scripts/generate-note-voices.ts",
     "generate:letter-voice": "npx tsx scripts/generate-public-letter-voice.ts",
     "story:generate": "npx tsx --env-file-if-exists=.env scripts/story/generate.ts",
-    "story:optimize": "bash scripts/story/optimize.sh"
+    "story:optimize": "bash scripts/story/optimize.sh",
+    "film": "node film/render.mjs",
+    "check:film": "node scripts/check-film.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.1",
     "@tailwindcss/vite": "^4.3.1",
+    "lucide-react": "^1.96.0",
     "motion": "^14.0.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
@@ -26,6 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@napi-rs/canvas": "^1.2.1",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",

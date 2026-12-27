@@ -9,3 +9,6 @@ yarn-debug.log*
 yarn-error.log*
 public/story/raw
 scripts/story/ledger.jsonl
+
+.env*.local
+scenery/quay/*.raw
