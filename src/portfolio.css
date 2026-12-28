@@ -992,3 +992,106 @@ dialog[aria-label='Contact Ray'] {
     transition: box-shadow 0.25s ease;
   }
 }
+.chapters img {
+  height: auto;
+}
+.intro .watch,
+.bio .watch {
+  display: inline-flex;
+  font-weight: 680;
+  gap: 10px;
+  text-decoration: none;
+}
+.coverage p a {
+  display: inline;
+  font-size: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  border: none;
+  text-decoration: underline;
+}
+.siteLinks.content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 34px;
+  padding: 36px 0;
+  border-bottom: 1px solid #101f3630;
+}
+.reading {
+  width: min(89%, 800px);
+  margin: auto;
+  padding: 150px 0 64px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+.reading h1 {
+  font-size: clamp(54px, 7vw, 100px);
+  margin: 24px 0;
+}
+.reading h2 {
+  font-size: clamp(32px, 3.7vw, 52px);
+  margin: 50px 0 20px;
+  letter-spacing: -0.05em;
+}
+.reading p,
+.reading li {
+  margin: 0 0 1em;
+}
+.reading a {
+  font-weight: 680;
+}
+.reading p a,
+.reading li a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reading video,
+.reading img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  display: block;
+  image-rendering: auto;
+  scroll-margin-top: 30px;
+}
+.reading code {
+  overflow-wrap: anywhere;
+}
+.reading time {
+  font-variant-numeric: tabular-nums;
+  color: #974020;
+}
+.reading h3 {
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+.reading h3 a {
+  align-items: baseline;
+}
+.reading section {
+  border-top: 1px solid #101f3630;
+  padding: 24px 0 6px;
+}
+.reading + .coverage {
+  padding-top: 0;
+}
+.fullFilm {
+  padding: 10px 20px;
+  font-weight: 680;
+  font-size: 15px;
+}
+.film video {
+  max-width: calc((100svh - 150px) * 16 / 9);
+}
+@media (max-width: 680px) {
+  .reading {
+    padding-top: 105px;
+  }
+  .siteLinks.content {
+    font-size: 14px;
+    gap: 14px 22px;
+  }
+}

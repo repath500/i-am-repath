@@ -15,6 +15,9 @@ import {
 import '@fontsource-variable/dm-sans'
 import './portfolio.css'
 import About from './About'
+import StoryPage from './StoryPage'
+import DailDexPage from './DailDexPage'
+import { email, linkedin, github, type Page } from './pages'
 import Skills from './Skills'
 import Watch from './Watch'
 import { Activity, Features } from './Activity'
@@ -49,7 +52,7 @@ const work = [
     'lab',
   ],
 ]
-const email = 'ray@critique.sh'
+
 const clock = new Intl.DateTimeFormat('en-IE', {
   timeZone: 'Europe/Dublin',
   hour: '2-digit',
@@ -57,10 +60,14 @@ const clock = new Intl.DateTimeFormat('en-IE', {
   hour12: false,
 })
 function Time() {
-  const [time, set] = useState(() => clock.format(new Date()))
+  const [time, set] = useState('')
   useEffect(() => {
+    const start = requestAnimationFrame(() => set(clock.format(new Date())))
     const id = setInterval(() => set(clock.format(new Date())), 1000)
-    return () => clearInterval(id)
+    return () => {
+      clearInterval(id)
+      cancelAnimationFrame(start)
+    }
   }, [])
   return (
     <span className="location">
@@ -117,23 +124,24 @@ function Landscape({ night }: { night: boolean }) {
   )
 }
 
-export default function Portfolio() {
+export default function Portfolio({ page }: { page: Page }) {
   const [night, toggle] = useState(false)
-  const [paused, pause] = useState(
-    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  const [paused, pause] = useState(true)
   const [copied, copy] = useState(false)
   const film = useRef<HTMLDialogElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const contact = useRef<HTMLDialogElement>(null)
-  const about = /^\/about\/?$/.test(location.pathname)
+  const about = page === '/about'
   useEffect(() => {
-    if (about) document.title = 'About Repath Khan — Waterford, Ireland'
+    const start = requestAnimationFrame(() =>
+      pause(matchMedia('(prefers-reduced-motion: reduce)').matches),
+    )
     if (location.hash)
       document
         .getElementById(location.hash.slice(1))
         ?.scrollIntoView({ behavior: 'instant' })
-  }, [about])
+    return () => cancelAnimationFrame(start)
+  }, [])
   const watch = () => {
     film.current?.showModal()
     void video.current?.play().catch(() => {})
@@ -149,16 +157,28 @@ export default function Portfolio() {
         <nav>
           <a href="/#work">Work</a>
           <a href="/about">About</a>
-          <a className="skillJump" href="#skills">
+          <a className="skillJump" href={about ? '#skills' : '/#skills'}>
             Skills
           </a>
           <a href="/#github">GitHub</a>
         </nav>
-        <button className="hello" aria-haspopup="dialog" onClick={hello}>
+        <a
+          className="hello"
+          href={'mailto:' + email}
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            event.preventDefault()
+            hello()
+          }}
+        >
           Open to work <ArrowUpRight size={18} />
-        </button>
+        </a>
       </header>
-      {about ? (
+      {page === '/story' ? (
+        <StoryPage />
+      ) : page === '/daildex' ? (
+        <DailDexPage />
+      ) : about ? (
         <>
           <About watch={watch} />
           <Skills hello={hello} />
@@ -237,6 +257,11 @@ export default function Portfolio() {
                 <a href="https://leemergroup.com">Leemer Group</a> in Waterford,
                 Ireland.
               </p>
+              <p>
+                I build Critique, Founder2, DáilDex and Leemer Labs. I’m open to
+                software engineering, AI evaluation and product testing work.{' '}
+                <a href={'mailto:' + email}>Email me at {email}</a>.
+              </p>
               <a href="/about">
                 More about me <ArrowUpRight />
               </a>
@@ -244,46 +269,55 @@ export default function Portfolio() {
           </section>
         </>
       )}
+      <div className="siteLinks content">
+        <a href="/about">About Repath Khan</a>
+        <a href="/story">Film &amp; transcript</a>
+        <a href="/daildex">Building DáilDex</a>
+        <a href={'mailto:' + email}>{email}</a>
+      </div>
       <footer className="content">
         <button onClick={hello}>
           Say hello <ArrowUpRight />
         </button>
-        <a href="https://www.linkedin.com/in/repath-khan-919287202/">
-          LinkedIn ↗
-        </a>
-        <a href="https://github.com/repath500">GitHub ↗</a>
+        <a href={linkedin}>LinkedIn ↗</a>
+        <a href={github}>GitHub ↗</a>
         <a href="#home" aria-label="Back to top">
           <ArrowUp />
         </a>
       </footer>
-      <dialog
-        aria-label="My story"
-        className="film"
-        ref={film}
-        onClick={(e) => {
-          if (e.target === film.current) film.current.close()
-        }}
-        onClose={() => video.current?.pause()}
-      >
-        <button aria-label="Close film" onClick={() => film.current?.close()}>
-          <X />
-        </button>
-        <video
-          ref={video}
-          controls
-          playsInline
-          preload="none"
-          src="/quay/story.mp4"
+      {page !== '/story' && (
+        <dialog
+          aria-label="My story"
+          className="film"
+          ref={film}
+          onClick={(e) => {
+            if (e.target === film.current) film.current.close()
+          }}
+          onClose={() => video.current?.pause()}
         >
-          <track
-            kind="captions"
-            label="English"
-            srcLang="en"
-            src="/quay/film.vtt"
-            default
-          />
-        </video>
-      </dialog>
+          <button aria-label="Close film" onClick={() => film.current?.close()}>
+            <X />
+          </button>
+          <video
+            ref={video}
+            controls
+            playsInline
+            preload="none"
+            src="/quay/story.mp4"
+          >
+            <track
+              kind="captions"
+              label="English"
+              srcLang="en"
+              src="/quay/film.vtt"
+              default
+            />
+          </video>
+          <a className="fullFilm" href="/story">
+            Film transcript and chapters ↗
+          </a>
+        </dialog>
+      )}
       <dialog
         aria-label="Contact Ray"
         ref={contact}
@@ -331,7 +365,7 @@ export default function Portfolio() {
               </>
             )}
           </button>
-          <a href="https://www.linkedin.com/in/repath-khan-919287202/">
+          <a href={linkedin}>
             LinkedIn <ArrowUpRight />
           </a>
         </div>

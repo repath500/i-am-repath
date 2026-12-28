@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import { email } from './pages'
 
 const skills = [
   [
@@ -28,9 +29,17 @@ export default function Skills({ hello }: { hello: () => void }) {
           <h2>
             My skills<span>.</span>
           </h2>
-          <button className="hello" aria-haspopup="dialog" onClick={hello}>
+          <a
+            className="hello"
+            href={'mailto:' + email}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              event.preventDefault()
+              hello()
+            }}
+          >
             Open to work <ArrowUpRight size={18} />
-          </button>
+          </a>
         </div>
         <div>
           {skills.map(([name, detail, label, url]) => (

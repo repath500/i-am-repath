@@ -111,7 +111,7 @@ export function Activity() {
         ) : (
           <p>
             {stats === undefined
-              ? 'Loading contributions…'
+              ? 'See my contribution calendar on GitHub.'
               : 'Contribution calendar unavailable.'}
           </p>
         )}
@@ -134,7 +134,7 @@ export function Activity() {
         ) : (
           <p>
             {events === undefined
-              ? 'Checking GitHub…'
+              ? 'Browse the public repositories on my profile.'
               : events
                 ? 'No recent public pushes.'
                 : 'Public activity unavailable.'}
@@ -170,13 +170,18 @@ const coverage = [
     'https://citizendata.ie/project/daildex/',
   ],
 ]
-export function Features() {
+export function Features({ link = true }: { link?: boolean }) {
   return (
     <section className="content coverage">
       <img width="58" src="/quay/envelope.png" alt="" />
       <h2>
         DáilDex in the wild<span>.</span>
       </h2>
+      {link && (
+        <p>
+          <a href="/daildex">How I built DáilDex with Oireachtas open data →</a>
+        </p>
+      )}
       {coverage.map(([name, detail, url]) => (
         <a href={url} key={url}>
           <strong>{name}</strong>

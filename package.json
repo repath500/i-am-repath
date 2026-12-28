@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr scripts/prerender.tsx --outDir node_modules/.seo --emptyOutDir && node node_modules/.seo/prerender.mjs && npm run check:seo",
     "lint": "eslint .",
     "preview": "vite preview",
     "generate:voices": "npx tsx scripts/generate-note-voices.ts",
@@ -13,7 +13,8 @@
     "story:generate": "npx tsx --env-file-if-exists=.env scripts/story/generate.ts",
     "story:optimize": "bash scripts/story/optimize.sh",
     "film": "node film/render.mjs",
-    "check:film": "node scripts/check-film.mjs"
+    "check:film": "node scripts/check-film.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",

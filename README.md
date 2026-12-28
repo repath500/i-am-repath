@@ -12,3 +12,11 @@ Run `npm ci` and `npm run dev` for local development. Run `npm run build` and `n
 - The social image is a 1200 × 630 capture of the homepage.
 
 The production build includes the film, but the browser requests playback only when the visitor opens it.
+
+## Search and sharing
+
+`npm run build` generates static HTML for the homepage, About, the film and the DáilDex case study before running `npm run check:seo`. The client hydrates the same React components. Vercel serves extensionless URLs and a custom 404. Keep the catch-all SPA rewrite disabled.
+
+Edit page titles and summaries in `src/pages.ts`. Adding a page also requires rendering it in `src/Portfolio.tsx` and linking to it. The build creates canonical URLs, sharing metadata, JSON-LD, the XML sitemap, robots.txt and llms.txt. The film transcript comes from the WebVTT file. Update `src/chapters.ts` when cue positions change.
+
+After publishing, check /sitemap.xml and inspect each canonical URL in Google Search Console and Bing Webmaster Tools. Track searches for Repath Khan, Ray Khan Leemer Group, DáilDex founder and Waterford software engineer separately from referrals. Record the date, exact prompt, engine, source URLs and whether the personal site was cited when testing AI answers.

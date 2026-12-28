@@ -11,15 +11,17 @@ export default function About({ watch }: { watch: () => void }) {
           Call me Ray<span>.</span>
         </h1>
         <p>
-          I’m Repath Khan. I run{' '}
-          <a href="https://leemergroup.com">Leemer Group</a> from Waterford,
-          Ireland, and I still write the code.
+          I’m Repath Khan, founder and chief engineer at{' '}
+          <a href="https://leemergroup.com">Leemer Group</a> in Waterford,
+          Ireland. I still write the code.
         </p>
         <Watch watch={watch} />
       </div>
       <div className="chapters content">
         <section>
           <img
+            width="1280"
+            height="720"
             src="/quay/counter.jpg"
             alt="A rush of orders at a pixel-art takeaway counter"
           />
@@ -42,6 +44,8 @@ export default function About({ watch }: { watch: () => void }) {
         </section>
         <section>
           <img
+            width="1280"
+            height="720"
             loading="lazy"
             src="/quay/factory.jpg"
             alt="A pixel-art manufacturing line with a robotic arm and an inspection station"
@@ -62,6 +66,8 @@ export default function About({ watch }: { watch: () => void }) {
         </section>
         <section>
           <img
+            width="1280"
+            height="720"
             loading="lazy"
             src="/quay/home.jpg"
             alt="Waterford on the River Suir"
@@ -78,12 +84,15 @@ export default function About({ watch }: { watch: () => void }) {
             <p>
               Closer to home, I wanted to follow my TD without reading every
               Dáil debate. I built <a href="https://www.daildex.com">DáilDex</a>{' '}
-              so the relevant bits could come to me.
+              so the relevant bits could come to me.{' '}
+              <a href="/daildex">Here’s how it works.</a>
             </p>
           </div>
         </section>
         <section>
           <img
+            width="1280"
+            height="720"
             loading="lazy"
             src="/quay/pitch.png"
             alt="A floodlit football pitch beside the Waterford skyline"
