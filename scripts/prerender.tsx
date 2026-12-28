@@ -9,6 +9,7 @@ const shell = readFileSync('dist/index.html', 'utf8')
 const write = (file: string, data: string) =>
   writeFileSync('dist/' + file, data + '\n')
 const paths = Object.keys(pages) as Page[]
+const publicPaths = paths.filter((path) => path !== '/inbox')
 const author = { '@id': origin + '/#ray' }
 const site = { '@id': origin + '/#website' }
 const person = {
@@ -123,13 +124,30 @@ function markup(path: Page) {
       ],
     })
   }
+  if (path === '/hire') {
+    page.mainEntity = {
+      '@type': 'Service',
+      provider: author,
+      name: 'Software engineering, web development and AI evaluation',
+      serviceType: [
+        'Full-stack web development',
+        'AI development',
+        'Software engineering',
+        'Model evaluation',
+      ],
+      areaServed: 'Ireland',
+    }
+  }
+  if (path === '/media') page['@type'] = 'CollectionPage'
   const escape = (s: string) =>
     s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
   const tags = {
     description: description,
     author: 'Repath Khan',
     robots:
-      'index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1',
+      path === '/inbox'
+        ? 'noindex,nofollow'
+        : 'index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1',
     'og:site_name': 'Repath Khan',
     'og:locale': 'en_IE',
     'og:type':
@@ -193,7 +211,7 @@ write(
 write(
   'sitemap.xml',
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    paths
+    publicPaths
       .map((path) => '  <url><loc>' + origin + path + '</loc></url>')
       .join('\n') +
     '\n</urlset>',
@@ -207,7 +225,7 @@ write(
     '',
     '## Portfolio and first-hand accounts',
     '',
-    ...paths.map(
+    ...publicPaths.map(
       (path) =>
         '- [' +
         pages[path].title +

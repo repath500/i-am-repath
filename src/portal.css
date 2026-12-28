@@ -1,0 +1,451 @@
+header nav {
+  gap: clamp(16px, 2.1vw, 36px);
+}
+header nav a:last-child {
+  display: inline-flex;
+}
+.primary,
+.portal .primary {
+  display: inline-flex;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  border-radius: 32px;
+  gap: 8px;
+  padding: 13px 22px;
+  line-height: 1.35;
+  font-size: 16px;
+}
+.primary:hover {
+  background: #263c59;
+  text-decoration: none;
+}
+.pathways.content {
+  padding: 42px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #15243b36;
+  gap: 18px;
+  font-size: clamp(16px, 1.65vw, 22px);
+  letter-spacing: -0.04em;
+}
+.pathways svg {
+  width: 1em;
+}
+.opportunities .pixel {
+  width: 68px;
+  image-rendering: pixelated;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 1;
+}
+.opportunities h1 {
+  font-size: clamp(48px, 6.6vw, 88px);
+}
+.portal {
+  padding: 150px max(5%, (100% - 1190px)/2) 85px;
+  min-height: 84svh;
+  background: linear-gradient(#b8e4ff, var(--paper) 590px);
+}
+.portal h1 {
+  font-size: clamp(60px, 8vw, 114px);
+  margin-bottom: 20px;
+}
+.portal h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 0 0 16px;
+  letter-spacing: -0.055em;
+}
+.portal p {
+  font-size: clamp(18px, 1.7vw, 23px);
+  line-height: 1.48;
+  letter-spacing: -0.025em;
+  max-width: 640px;
+  margin: 0 0 22px;
+}
+.portal p.minor,
+.portal small {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #33495e;
+}
+.portal a,
+.portal button {
+  font-weight: 680;
+}
+.portal :disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.portal input,
+.portal textarea,
+.portal select {
+  padding: 13px 15px;
+  border: 1px solid #788796;
+  background: #fffefa;
+  font: inherit;
+  width: 100%;
+  border-radius: 11px;
+  color: var(--ink);
+  min-width: 0;
+}
+.portal textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+.mediaTools,
+.filters,
+.inboxTop,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mediaTools {
+  justify-content: space-between;
+  margin: 42px 0 18px;
+}
+.filters {
+  gap: 7px;
+}
+.filters button,
+.actions button {
+  padding: 9px 14px;
+  font-size: 15px;
+  border-radius: 25px;
+  border: 1px solid #34455d4d;
+}
+.filters button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+}
+.mediaTools input {
+  width: min(270px, 100%);
+  border-radius: 28px;
+}
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 23px;
+  margin: 30px 0 40px;
+}
+.videoGrid > div {
+  position: relative;
+}
+.videoGrid a {
+  display: block;
+}
+.videoGrid a:hover {
+  text-decoration: none;
+}
+.poster {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink);
+  aspect-ratio: 16/9;
+  margin-bottom: 12px;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  transition: scale 0.35s;
+}
+.videoGrid a:hover img {
+  scale: 1.04;
+}
+.portal .poster small,
+.poster svg {
+  position: absolute;
+  background: #101f36d9;
+  padding: 5px 8px;
+  color: white;
+  border-radius: 7px;
+  bottom: 10px;
+  right: 10px;
+  font-size: 13px;
+}
+.poster svg {
+  width: 38px;
+  height: 38px;
+  padding: 10px;
+  border-radius: 50%;
+  left: 10px;
+}
+.videoGrid strong {
+  display: block;
+  padding-right: 37px;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.save {
+  position: absolute;
+  top: auto;
+  right: 0;
+  margin-top: -30px;
+  padding: 6px;
+}
+.media .film video {
+  max-height: 70svh;
+  background: #101f36;
+}
+.media .film a {
+  font-size: 14px;
+  padding: 14px;
+}
+.welcome,
+.mailbox {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.welcome h1 {
+  font-size: clamp(60px, 6.6vw, 96px);
+  margin-top: 20px;
+}
+.panel,
+.mailbox {
+  background: var(--paper);
+  border: 2px solid;
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 44px);
+  box-shadow: 0 5px var(--ink);
+  min-width: 0;
+}
+.portal form,
+.portal label {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.portal label {
+  gap: 7px;
+  font-weight: 650;
+}
+.portal label input,
+.portal label textarea {
+  font-weight: 450;
+}
+.portal form small {
+  font-size: 13px;
+}
+.portal .warning {
+  font-size: 16px;
+  color: #982e10;
+  margin: 12px 0;
+}
+.inboxTop {
+  gap: 22px;
+  margin-bottom: 30px;
+}
+.inboxTop h1 {
+  margin: 0 auto 0 0;
+  font-size: clamp(50px, 6vw, 74px);
+}
+.notice {
+  margin-bottom: 28px;
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.mailbox {
+  grid-template-columns: minmax(230px, 30%) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.mailbox aside,
+.conversation {
+  padding: 25px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mailbox aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #edf7ff;
+  max-height: 680px;
+  overflow: auto;
+}
+.topic {
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #182a3d28;
+  gap: 4px;
+}
+.topic[aria-pressed='true'] {
+  background: #bee6ff;
+  border-color: #17344c;
+}
+.topic small,
+.actions small,
+.messages small {
+  font-size: 13px;
+}
+.actions {
+  gap: 8px;
+}
+.actions small {
+  margin-right: auto;
+}
+.actions button {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 15px 0;
+  max-height: 42svh;
+  min-height: 175px;
+  overflow: auto;
+}
+.messages > div {
+  align-self: flex-start;
+  max-width: 85%;
+}
+.messages .mine {
+  align-self: flex-end;
+}
+.messages p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 16px 16px 16px 2px;
+  padding: 12px 16px;
+  margin: 4px 0;
+  background: #e1edf6;
+  font-size: 17px;
+}
+.messages .mine p {
+  background: var(--ink);
+  color: white;
+  border-radius: 16px 16px 2px 16px;
+}
+.empty {
+  text-align: center;
+  padding: 64px 10px;
+}
+.conversation form .primary {
+  justify-self: end;
+}
+@media (max-width: 930px) {
+  header nav {
+    left: 45%;
+    gap: 16px;
+  }
+  header nav a:nth-child(4) {
+    display: none;
+  }
+  .videoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .welcome {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 580px;
+    margin: auto;
+  }
+  .pathways.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pathways a {
+    justify-content: start;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    font-size: 14px;
+  }
+  header nav {
+    position: static;
+    translate: none;
+    gap: 12px;
+  }
+  header nav a:first-child {
+    display: none;
+  }
+  .portal {
+    padding-top: 115px;
+  }
+  .mailbox {
+    grid-template-columns: 1fr;
+  }
+  .mailbox aside {
+    max-height: 224px;
+  }
+  .mailbox aside,
+  .conversation {
+    padding: 16px;
+  }
+  .inboxTop {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .inboxTop h1 {
+    width: 100%;
+  }
+  .mediaTools {
+    margin: 22px 0;
+  }
+  .mediaTools input {
+    width: 100%;
+  }
+  .filters button {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 545px) {
+  .videoGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .pathways.content {
+    gap: 16px 6px;
+    font-size: 15px;
+  }
+  header nav {
+    gap: 10px;
+  }
+  header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 370px) {
+  header nav a:nth-child(2) {
+    display: none;
+  }
+  .pathways.content {
+    font-size: 13px;
+  }
+}
+.archive {
+  margin-top: 36px;
+}
+.archive summary {
+  font-size: 25px;
+}
+.archive a {
+  display: block;
+  margin: 0 0 12px;
+}
+header nav a:last-child {
+  display: inline-flex;
+}

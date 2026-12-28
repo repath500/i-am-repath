@@ -15,6 +15,10 @@ import {
 import '@fontsource-variable/dm-sans'
 import './portfolio.css'
 import About from './About'
+import Media from './Media'
+import Inbox from './Inbox'
+import Opportunities from './Opportunities'
+import './portal.css'
 import StoryPage from './StoryPage'
 import DailDexPage from './DailDexPage'
 import { email, linkedin, github, type Page } from './pages'
@@ -154,13 +158,12 @@ export default function Portfolio({ page }: { page: Page }) {
           <img src="/quay/face.png" alt="" />
           RK.
         </a>
-        <nav>
+        <nav aria-label="Main">
           <a href="/#work">Work</a>
           <a href="/about">About</a>
-          <a className="skillJump" href={about ? '#skills' : '/#skills'}>
-            Skills
-          </a>
-          <a href="/#github">GitHub</a>
+          <a href="/media">Media</a>
+          <a href="/investors">Investors</a>
+          <a href="/inbox">Inbox</a>
         </nav>
         <a
           className="hello"
@@ -174,7 +177,13 @@ export default function Portfolio({ page }: { page: Page }) {
           Open to work <ArrowUpRight size={18} />
         </a>
       </header>
-      {page === '/story' ? (
+      {page === '/media' ? (
+        <Media />
+      ) : page === '/inbox' ? (
+        <Inbox />
+      ) : page === '/investors' || page === '/hire' ? (
+        <Opportunities investors={page === '/investors'} />
+      ) : page === '/story' ? (
         <StoryPage />
       ) : page === '/daildex' ? (
         <DailDexPage />
@@ -222,6 +231,20 @@ export default function Portfolio({ page }: { page: Page }) {
               </div>
             </div>
           </section>
+          <div className="pathways content">
+            <a href="/hire">
+              Hire me <ArrowUpRight />
+            </a>
+            <a href="/investors">
+              Investor information <ArrowUpRight />
+            </a>
+            <a href="/media">
+              Films & demos <ArrowUpRight />
+            </a>
+            <a href="/inbox">
+              Message me <ArrowUpRight />
+            </a>
+          </div>
           <section className="content" id="work">
             <h2>
               Selected work<span>.</span>
@@ -271,6 +294,11 @@ export default function Portfolio({ page }: { page: Page }) {
       )}
       <div className="siteLinks content">
         <a href="/about">About Repath Khan</a>
+        <a href="/hire">Hire me</a>
+        <a href="/investors">Investors</a>
+        <a href="/media">Media</a>
+        <a href="/inbox">Inbox</a>
+        <a href="/#github">GitHub activity</a>
         <a href="/story">Film &amp; transcript</a>
         <a href="/daildex">Building DáilDex</a>
         <a href={'mailto:' + email}>{email}</a>
@@ -341,6 +369,11 @@ export default function Portfolio({ page }: { page: Page }) {
             product testing. Tell me what you’re building and where you could
             use a hand.
           </p>
+          <a className="primary" href="/inbox?kind=Hiring">
+            Message me <ArrowUpRight />
+          </a>
+          <a href="/hire">Skills &amp; experience ↗</a>
+          <a href="/investors">For investors ↗</a>
           <a href={'mailto:' + email}>
             {email} <ArrowUpRight />
           </a>

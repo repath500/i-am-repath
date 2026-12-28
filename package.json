@@ -14,7 +14,9 @@
     "story:optimize": "bash scripts/story/optimize.sh",
     "film": "node film/render.mjs",
     "check:film": "node scripts/check-film.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "owner": "node inbox/owner.mjs",
+    "test:inbox": "node --test inbox/test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",

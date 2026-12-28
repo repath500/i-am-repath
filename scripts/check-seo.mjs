@@ -11,6 +11,8 @@ assert.ok(
   read('robots.txt').includes('Sitemap: https://www.repath.life/sitemap.xml'),
 )
 assert.match(read('404.html'), /noindex/)
+assert.match(read('inbox.html'), /noindex/)
+assert.ok(!addresses.includes('https://www.repath.life/inbox'))
 for (const url of addresses) {
   const path = new URL(url).pathname
   const html = read((path === '/' ? 'index' : path.slice(1)) + '.html')
@@ -50,7 +52,8 @@ for (const url of addresses) {
   for (const [, asset] of html.matchAll(/(?:href|src|poster)="(\/[^"]*)"/g)) {
     const target = new URL(asset, url)
     assert.ok(
-      addresses.includes(target.origin + target.pathname) ||
+      target.pathname === '/inbox' ||
+        addresses.includes(target.origin + target.pathname) ||
         existsSync('dist' + target.pathname),
       asset,
     )

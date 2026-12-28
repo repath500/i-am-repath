@@ -12,3 +12,6 @@ scripts/story/ledger.jsonl
 
 .env*.local
 scenery/quay/*.raw
+
+inbox/.cloudflare/
+inbox/.wrangler/

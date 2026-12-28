@@ -20,3 +20,17 @@ The production build includes the film, but the browser requests playback only w
 Edit page titles and summaries in `src/pages.ts`. Adding a page also requires rendering it in `src/Portfolio.tsx` and linking to it. The build creates canonical URLs, sharing metadata, JSON-LD, the XML sitemap, robots.txt and llms.txt. The film transcript comes from the WebVTT file. Update `src/chapters.ts` when cue positions change.
 
 After publishing, check /sitemap.xml and inspect each canonical URL in Google Search Console and Bing Webmaster Tools. Track searches for Repath Khan, Ray Khan Leemer Group, DáilDex founder and Waterford software engineer separately from referrals. Record the date, exact prompt, engine, source URLs and whether the personal site was cited when testing AI answers.
+
+## Hiring, investment and media
+
+The public site also includes /hire and /investors (see src/Opportunities.tsx) and /media. Add published videos to src/videos.json with a unique, stable poster filename in scenery/posters. Bookmarks use that filename. Keep source URLs public and test playback on the original hosts.
+
+## Inbox
+
+Vercel forwards /api/inbox to the repath-inbox Cloudflare Worker. It uses the EU D1 database configured in inbox/cloudflare.config.ts. The static /inbox shell is excluded from indexing. Local Vite preview does not forward account requests. Run `npm run test:inbox` with Node 22.13+ for an isolated SQLite integration test.
+
+On a Mac signed in to the correct Cloudflare account with the cf CLI, run `npm run owner` from the repository root. Choose a password within ten minutes in the browser that opens. Sign in as ray@critique.sh at /inbox to see and reply to all threads. Repeat the command to reset owner access. Never share the setup URL. Submitting a new owner password revokes previous sessions.
+
+Visitors use email and password with a one-time recovery code. Email addresses are self-reported. Verify identities independently before sharing sensitive information. Check the site for replies. There are no email notifications. Conversations have server-side access controls and are not end-to-end encrypted. Deleting a visitor account removes its threads, messages, bookmarks and sessions.
+
+Worker deployment is separate from the site. From inbox/ run `npm ci`, review any schema changes against schema.sql and apply them to D1, then run `npx cf deploy --dry-run` and `npx cf deploy`. Keep the trusted origins and Vercel rewrite in sync.
